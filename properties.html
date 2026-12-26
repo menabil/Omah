@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Properties – OMAH</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +17,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
+    <!-- AOS (Animate on Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   </head>
   <body class="font-pop bg-white">
     <!-- Navbar -->
@@ -66,25 +69,26 @@
           Temukan Properti Idamanmu
         </h1>
         <!-- Search Bar -->
-        <div class="flex flex-col md:flex-row gap-3 justify-center mt-8 max-w-2xl mx-auto">
+        <form id="property-search-form" class="flex flex-col md:flex-row gap-3 justify-center mt-8 max-w-2xl mx-auto">
           <div class="flex items-center gap-x-3 bg-white px-4 py-3 rounded-[10px] flex-1">
             <i class="fa-solid fa-magnifying-glass text-[#203239]/50"></i>
             <input
+              id="property-search-input"
               type="text"
               placeholder="Cari lokasi atau nama properti..."
               class="outline-none border-none w-full text-sm"
             />
           </div>
-          <select class="bg-white px-4 py-3 rounded-[10px] text-sm text-[#203239]/70 outline-none cursor-pointer">
-            <option>Semua Tipe</option>
-            <option>Rumah</option>
-            <option>Apartemen</option>
-            <option>Villa</option>
+          <select id="property-type-filter" class="bg-white px-4 py-3 rounded-[10px] text-sm text-[#203239]/70 outline-none cursor-pointer">
+            <option value="all">Semua Tipe</option>
+            <option value="rumah">Rumah</option>
+            <option value="apartemen">Apartemen</option>
+            <option value="villa">Villa</option>
           </select>
-          <button class="bg-[#FF7527] text-white px-6 py-3 rounded-[10px] text-sm font-semibold hover:bg-[#e66b23] duration-300">
+          <button type="submit" class="bg-[#FF7527] text-white px-6 py-3 rounded-[10px] text-sm font-semibold hover:bg-[#e66b23] duration-300 cursor-pointer">
             Cari
           </button>
-        </div>
+        </form>
       </div>
     </section>
 
@@ -94,7 +98,7 @@
         <div class="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
 
           <!-- Card 1 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="rumah" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/image 5.jpg" alt="Magnolia Surabaya" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#FF7527] text-white text-xs px-3 py-1 rounded-full font-medium">Dijual</span>
@@ -122,7 +126,7 @@
           </div>
 
           <!-- Card 2 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="rumah" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/image 6.png" alt="Pinang Residences" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#203239] text-white text-xs px-3 py-1 rounded-full font-medium">KPR Ready</span>
@@ -150,7 +154,7 @@
           </div>
 
           <!-- Card 3 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="rumah" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/image 7.jpg" alt="South Grove" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#FF7527] text-white text-xs px-3 py-1 rounded-full font-medium">Dijual</span>
@@ -178,7 +182,7 @@
           </div>
 
           <!-- Card 4 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="rumah" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/favOne.png" alt="Modern Family House" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#203239] text-white text-xs px-3 py-1 rounded-full font-medium">Baru</span>
@@ -206,7 +210,7 @@
           </div>
 
           <!-- Card 5 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="apartemen" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/image 5.jpg" alt="Luxury Apartment" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#FF7527] text-white text-xs px-3 py-1 rounded-full font-medium">Dijual</span>
@@ -234,7 +238,7 @@
           </div>
 
           <!-- Card 6 -->
-          <div class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
+          <div data-property-card data-type="villa" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200" class="bg-white rounded-[10px] shadow-cShadow overflow-hidden hover:scale-[1.02] duration-300 border border-transparent hover:border-[#EEEDDE]">
             <div class="relative">
               <img src="images/image 7.jpg" alt="Cozy Villa" class="w-full h-52 object-cover" />
               <span class="absolute top-3 left-3 bg-[#203239] text-white text-xs px-3 py-1 rounded-full font-medium">KPR Ready</span>
@@ -262,6 +266,9 @@
           </div>
 
         </div>
+        <p id="no-results-msg" class="hidden text-center text-[#203239]/70 py-10 text-base">
+          Properti tidak ditemukan. Coba kata kunci lain.
+        </p>
       </div>
     </section>
 
@@ -310,6 +317,55 @@
           menuBtn.classList.replace("fa-xmark", "fa-bars");
         }
       });
+    </script>
+    <!-- Property Search & Filter + AOS -->
+    <script>
+      const searchForm = document.getElementById("property-search-form");
+      const searchInput = document.getElementById("property-search-input");
+      const typeFilter = document.getElementById("property-type-filter");
+      const cards = document.querySelectorAll("[data-property-card]");
+      const noResultsMsg = document.getElementById("no-results-msg");
+
+      function filterProperties() {
+        const query = searchInput.value.trim().toLowerCase();
+        const type = typeFilter.value;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const cardType = card.getAttribute("data-type");
+          const matchesQuery = !query || text.includes(query);
+          const matchesType = type === "all" || cardType === type;
+
+          if (matchesQuery && matchesType) {
+            card.style.display = "";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        noResultsMsg.classList.toggle("hidden", visibleCount > 0);
+      }
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        filterProperties();
+      });
+      searchInput.addEventListener("input", filterProperties);
+      typeFilter.addEventListener("change", filterProperties);
+
+      // Apply query from URL (e.g. from index.html banner search)
+      const params = new URLSearchParams(window.location.search);
+      const initialQuery = params.get("q");
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+        filterProperties();
+      }
+    </script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({ once: true });
     </script>
   </body>
 </html>
